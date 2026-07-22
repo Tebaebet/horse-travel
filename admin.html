@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админка — Horse Travel</title>
+</head>
+<body>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    CMS.init({
+      config: {
+        backend: { name: "git-gateway", branch: "main" },
+        media_folder: "",
+        public_folder: "/",
+        locale: "ru",
+        collections: [
+          {
+            name: "content",
+            label: "Содержимое сайта",
+            files: [
+              {
+                name: "site",
+                label: "Сайт Horse Travel",
+                file: "content.json",
+                fields: [
+                  { label: "Контакты", name: "contact", widget: "object", fields: [
+                    { label: "Телефон", name: "phone", widget: "string" },
+                    { label: "Адрес", name: "address", widget: "string" },
+                    { label: "Город", name: "city", widget: "string" },
+                    { label: "Часы работы", name: "hours", widget: "string" }
+                  ]},
+                  { label: "Соцсети", name: "social", widget: "object", fields: [
+                    { label: "ВКонтакте (ссылка)", name: "vk", widget: "string" },
+                    { label: "Telegram (ссылка)", name: "tg", widget: "string" },
+                    { label: "WhatsApp (ссылка)", name: "wa", widget: "string" }
+                  ]},
+                  { label: "Услуги", name: "services", label_singular: "услуга", widget: "list", fields: [
+                    { label: "Номер", name: "no", widget: "string" },
+                    { label: "Фото", name: "img", widget: "image" },
+                    { label: "Название", name: "title", widget: "string" },
+                    { label: "Короткое описание", name: "short", widget: "text" },
+                    { label: "Цена", name: "price", widget: "string" },
+                    { label: "Единица (/ час, / занятие...)", name: "unit", widget: "string" },
+                    { label: "Полное описание (в окне)", name: "desc", widget: "text" },
+                    { label: "Длительность", name: "dur", widget: "string" }
+                  ]},
+                  { label: "Акции", name: "offers", label_singular: "акция", widget: "list", fields: [
+                    { label: "Плашка (−10%, абонемент...)", name: "badge", widget: "string" },
+                    { label: "Заголовок", name: "title", widget: "string" },
+                    { label: "Описание", name: "desc", widget: "text" },
+                    { label: "Цена сейчас", name: "now", widget: "string" },
+                    { label: "Старая цена", name: "old", widget: "string" },
+                    { label: "Текст кнопки", name: "cta", widget: "string" }
+                  ]},
+                  { label: "Отзывы", name: "reviews", label_singular: "отзыв", widget: "list", fields: [
+                    { label: "Буква (аватар)", name: "av", widget: "string" },
+                    { label: "Имя", name: "name", widget: "string" },
+                    { label: "Подпись (услуга · дата)", name: "meta", widget: "string" },
+                    { label: "Текст отзыва", name: "text", widget: "text" },
+                    { label: "Скрыть (показывать по кнопке)", name: "hidden", widget: "boolean", default: false }
+                  ]}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    });
+  </script>
+</body>
+</html>
